@@ -132,6 +132,33 @@ def links(soup,f,lang):
    return o
   script.string=json.dumps(localize(data),ensure_ascii=False)
 
+HOME_FILMS=json.loads((ROOT/'localization/films.json').read_text())
+
+def add_home_video(soup, lang):
+ film = HOME_FILMS.get(lang)
+ if not film:
+  return
+ section = soup.new_tag('section', id='photo-video', attrs={'data-page-language':'', 'aria-labelledby':'photo-video-title', 'class':'py-16 bg-gray-50'})
+ wrap = soup.new_tag('div', attrs={'class':'max-w-3xl mx-auto px-6'})
+ heading = soup.new_tag('h2', id='photo-video-title', attrs={'class':'text-2xl md:text-3xl font-bold tracking-tight mb-4'})
+ heading.string = film['title']
+ wrap.append(heading)
+ path = film['media']
+ player = soup.new_tag('video', controls='', playsinline='', preload='none', width='1920', height='1080', poster=path+'.jpg', attrs={'class':'w-full h-auto rounded-2xl', 'aria-labelledby':'photo-video-title'})
+ player.append(soup.new_tag('source', src=path+'.mp4', type='video/mp4'))
+ player.append(soup.new_tag('track', kind='subtitles', src=path+'.vtt', srclang=lang, label=film['label']))
+ fallback = soup.new_tag('a', href=path+'.mp4')
+ fallback.string = film['open']
+ player.append(fallback)
+ wrap.append(player)
+ paragraph = soup.new_tag('p', attrs={'class':'text-sm mt-3'})
+ link = soup.new_tag('a', href='#download', attrs={'class':'text-brand underline'})
+ link.string = film['cta']
+ paragraph.append(link)
+ wrap.append(paragraph)
+ section.append(wrap)
+ soup.select_one('#demos').insert_before(section)
+
 pending=[]
 for f in FILES:
  source=(ROOT/f).read_text()
@@ -155,6 +182,7 @@ for f in FILES:
   if status:
    status['data-count-one']=LANG['filterOne'];status['data-count-many']=LANG['filterMany']
   if f=='index.html':
+   add_home_video(soup,lang)
    # The live Google renderer intermittently failed to fetch these small stylesheets.
    # Keep the home layout available in the same response as its static content.
    for el in soup.select('link[rel="stylesheet"]'):

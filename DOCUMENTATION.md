@@ -1,5 +1,11 @@
 # USVisaPhotoCom — 官网与 App Store 营销管线说明
 
+## 2026-11-29 DS-160 videos on the seven homepages
+
+Each homepage shows the matching narrated DS-160 demonstration before the existing photo examples. The web player uses native controls and inline playback, with no media preload. The visitor can enable subtitles or follow the in-page link to the existing official download badges. The movie, poster and WebVTT subtitles are served from the same origin under `/media/ds160/`.
+
+The reviewed titles, language labels and media paths are in `localization/films.json`. Run `python3 scripts/build_locales.py` after updating an entry. Keep the English and six localized generated homepages with their matching source. Silent Google Play previews and their YouTube identifiers are managed outside the website.
+
 ## 2026-11-18 English DS-160 photo troubleshooting guide
 
 The English guide opens with routes for file rejection, a photo quality flag, a session timeout or service error, and an X on the confirmation page. The store badges follow the file-specific remedies. It links directly to HEIC conversion, square cropping and compression instructions on the main site. The State Department and CEAC links describe recovery of completed pages and the embassy or consulate’s printed-photo instructions. The app preview still identifies background replacement and links to the editing requirements.
