@@ -1,5 +1,9 @@
 # USVisaPhotoCom — 官网与 App Store 营销管线说明
 
+## 2026-11-29 Product name on six localized DS-160 videos
+
+The English, Spanish, French, German, Japanese and Traditional Chinese demonstrations use US Visa Photo as the name on the instruction screens and end card. Each language keeps its existing player and media URL under `/media/ds160/`.
+
 ## 2026-11-29 DS-160 videos on the seven homepages
 
 Each homepage shows the matching narrated DS-160 demonstration before the existing photo examples. The web player uses native controls and inline playback, with no media preload. The visitor can enable subtitles or follow the in-page link to the existing official download badges. The movie, poster and WebVTT subtitles are served from the same origin under `/media/ds160/`.
