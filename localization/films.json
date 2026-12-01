@@ -1,51 +1,121 @@
 {
   "en": {
-    "title": "How to Crop and Resize a U.S. Visa Photo for the DS-160 on Your Phone",
-    "media": "/media/ds160/en-US",
     "label": "English",
     "cta": "Download options",
-    "open": "Open the video"
+    "open": "Open the video",
+    "videos": [
+      {
+        "id": "photo-video",
+        "title": "How to Crop and Resize a U.S. Visa Photo for the DS-160 on Your Phone",
+        "media": "/media/ds160/en-US"
+      },
+      {
+        "id": "us-visa-2x2",
+        "title": "How to make a digital 2×2 U.S. visa photo on your phone",
+        "media": "/media/us-visa-2x2/en-US"
+      }
+    ]
   },
   "zh-Hans": {
-    "title": "DS-160 照片怎么做？用 US Visa Photo 一键裁剪、自动压缩",
-    "media": "/media/ds160/zh-CN",
     "label": "简体中文",
     "cta": "查看下载入口",
-    "open": "打开视频"
+    "open": "打开视频",
+    "videos": [
+      {
+        "id": "photo-video",
+        "title": "DS-160 照片怎么做？用 US Visa Photo 一键裁剪、自动压缩",
+        "media": "/media/ds160/zh-CN"
+      },
+      {
+        "id": "us-visa-2x2",
+        "title": "美国签证 2×2 电子照，手机上怎么做？",
+        "media": "/media/us-visa-2x2/zh-CN"
+      }
+    ]
   },
   "zh-Hant": {
-    "title": "美簽 DS-160 照片怎麼做？用手機裁切照片、壓縮檔案",
-    "media": "/media/ds160/zh-TW",
     "label": "繁體中文",
     "cta": "查看下載連結",
-    "open": "開啟影片"
+    "open": "開啟影片",
+    "videos": [
+      {
+        "id": "photo-video",
+        "title": "美簽 DS-160 照片怎麼做？用手機裁切照片、壓縮檔案",
+        "media": "/media/ds160/zh-TW"
+      },
+      {
+        "id": "us-visa-2x2",
+        "title": "美簽要用的 2 吋見方電子照，怎麼用手機做？",
+        "media": "/media/us-visa-2x2/zh-TW"
+      }
+    ]
   },
   "es": {
-    "title": "Cómo preparar la foto del DS-160 en el móvil para el visado de EE. UU.",
-    "media": "/media/ds160/es-ES",
     "label": "Español",
     "cta": "Ver opciones de descarga",
-    "open": "Abrir el vídeo"
+    "open": "Abrir el vídeo",
+    "videos": [
+      {
+        "id": "photo-video",
+        "title": "Cómo preparar la foto del DS-160 en el móvil para el visado de EE. UU.",
+        "media": "/media/ds160/es-ES"
+      },
+      {
+        "id": "us-visa-2x2",
+        "title": "Cómo hacer una foto digital de 2×2 pulgadas para el visado de EE. UU. con el móvil",
+        "media": "/media/us-visa-2x2/es-ES"
+      }
+    ]
   },
   "fr": {
-    "title": "Comment préparer sa photo de visa américain pour le DS-160 sur son téléphone ?",
-    "media": "/media/ds160/fr-FR",
     "label": "Français",
     "cta": "Voir les options de téléchargement",
-    "open": "Ouvrir la vidéo"
+    "open": "Ouvrir la vidéo",
+    "videos": [
+      {
+        "id": "photo-video",
+        "title": "Comment préparer sa photo de visa américain pour le DS-160 sur son téléphone ?",
+        "media": "/media/ds160/fr-FR"
+      },
+      {
+        "id": "us-visa-2x2",
+        "title": "Comment faire une photo numérique de 2 × 2 pouces pour un visa américain sur son téléphone ?",
+        "media": "/media/us-visa-2x2/fr-FR"
+      }
+    ]
   },
   "de": {
-    "title": "DS-160-Foto fürs US-Visum auf dem Handy zuschneiden und verkleinern",
-    "media": "/media/ds160/de-DE",
     "label": "Deutsch",
     "cta": "Downloadmöglichkeiten ansehen",
-    "open": "Video öffnen"
+    "open": "Video öffnen",
+    "videos": [
+      {
+        "id": "photo-video",
+        "title": "DS-160-Foto fürs US-Visum auf dem Handy zuschneiden und verkleinern",
+        "media": "/media/ds160/de-DE"
+      },
+      {
+        "id": "us-visa-2x2",
+        "title": "Digitales 2×2-Zoll-Foto fürs US-Visum mit dem Handy erstellen",
+        "media": "/media/us-visa-2x2/de-DE"
+      }
+    ]
   },
   "ja": {
-    "title": "米国ビザのDS-160用写真をスマホで作る方法｜トリミングとファイルサイズの調整",
-    "media": "/media/ds160/ja-JP",
     "label": "日本語",
     "cta": "ダウンロード先を見る",
-    "open": "動画を開く"
+    "open": "動画を開く",
+    "videos": [
+      {
+        "id": "photo-video",
+        "title": "米国ビザのDS-160用写真をスマホで作る方法｜トリミングとファイルサイズの調整",
+        "media": "/media/ds160/ja-JP"
+      },
+      {
+        "id": "us-visa-2x2",
+        "title": "米国ビザ用の2インチ四方のデジタル写真をスマホで作る方法",
+        "media": "/media/us-visa-2x2/ja-JP"
+      }
+    ]
   }
 }

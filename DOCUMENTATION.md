@@ -1,5 +1,9 @@
 # USVisaPhotoCom — 官网与 App Store 营销管线说明
 
+## 2026-11-30 Digital 2×2 U.S. visa photo demonstrations
+
+Each of the seven homepages has a second film at `#us-visa-2x2`. The locally hosted MP4, poster and WebVTT subtitles under `/media/us-visa-2x2/` match the selected page language. The film shows the square digital preview, file checks and saving the unlocked JPEG. Both store badges are available through the player’s download link. The DS-160 film remains at its existing anchor and media URLs.
+
 ## 2026-11-29 Product name on six localized DS-160 videos
 
 The English, Spanish, French, German, Japanese and Traditional Chinese demonstrations use US Visa Photo as the name on the instruction screens and end card. Each language keeps its existing player and media URL under `/media/ds160/`.
