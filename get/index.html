@@ -73,6 +73,7 @@
     // Fixed destinations only: the query parameter selects a campaign, never a URL.
     const campaigns = {
         "home": { ct: "web-us-en-home-us", source: "us_website" },
+        "yt": { ct: "yt-us-video-us", source: "youtube" },
     };
     const fallback = { ct: "web-us-get-us", source: "us_website" };
     const p = new URLSearchParams(window.location.search).get("p");
