@@ -1,5 +1,9 @@
 # USVisaPhotoCom — 官网与 App Store 营销管线说明
 
+## 2026-12-13 Desktop QR in the final download section
+
+On screens 1024 px and wider, the final download section of all seven homepages shows a QR code to the right of the store badges, captioned "Scan with your phone" (translated per language in `localization/<code>.json`). Narrower screens keep the previous section unchanged. `assets/qr-home.png` encodes `https://us.visaphoto1tap.com/get/?p=home`. The new `noindex` page `/get/` (not in the sitemap) sends iPhone/iPad visitors to the App Store with `ct=web-us-en-home-us` and Android visitors to Google Play with referrer `utm_source=us_website&utm_medium=qr&utm_campaign=web-us-en-home-us&utm_content=qr`; WeChat/QQ/Weibo and desktop visitors see both badges. The `p` value only selects a fixed campaign; unknown values use `web-us-get-us`. Markup is in `index.html`; rebuild with `scripts/build_locales.py` and check with `scripts/check_growth.py`.
+
 ## 2026-11-30 Digital 2×2 U.S. visa photo demonstrations
 
 Each of the seven homepages has a second film at `#us-visa-2x2`. The locally hosted MP4, poster and WebVTT subtitles under `/media/us-visa-2x2/` match the selected page language. The film shows the square digital preview, file checks and saving the unlocked JPEG. Both store badges are available through the player’s download link. The DS-160 film remains at its existing anchor and media URLs.

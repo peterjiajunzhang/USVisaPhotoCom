@@ -372,5 +372,7 @@
   "Copy the checklist link": "复制清单链接",
   "Copy link manually": "手动复制链接",
   "Select and copy this link": "选择并复制此链接",
-  "Checklist link copied.": "已复制清单链接。"
+  "Checklist link copied.": "已复制清单链接。",
+  "Scan with your phone": "用手机扫码",
+  "QR code that opens US Visa Photo in the App Store or on Google Play": "用于在 App Store 或 Google Play 打开 US Visa Photo 的二维码"
 }

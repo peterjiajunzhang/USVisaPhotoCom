@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Get US Visa Photo</title>
+    <meta name="description" content="Download US Visa Photo from the App Store or Google Play.">
+    <link rel="icon" type="image/png" href="/AppIcon.png">
+    <link rel="apple-touch-icon" href="/AppIcon.png">
+    <meta name="theme-color" content="#ffffff">
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            color: #182235;
+            background: #fff;
+            line-height: 1.5;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 2.5rem 1.25rem;
+            background: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(0, 113, 227, 0.06) 0%, transparent 70%), #fff;
+        }
+        main { width: 100%; max-width: 26rem; text-align: center; }
+        .icon { display: block; width: 88px; height: 88px; margin: 0 auto 1.25rem; border-radius: 20px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12); }
+        h1 { margin: 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+        .name-zh { margin: 0.2rem 0 0; font-size: 1.05rem; color: #4b5869; font-weight: 500; }
+        .choose { margin: 1.75rem 0 1rem; color: #4b5869; font-size: 0.95rem; }
+        .choose span { display: block; }
+        .badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 0.75rem; }
+        .badges a { display: inline-flex; border-radius: 8px; }
+        .badges a:focus-visible { outline: 3px solid #0c9ab9; outline-offset: 3px; }
+        .badges img { display: block; width: auto; }
+        .badges .apple-badge { height: 40px; }
+        .badges .play-badge { height: 60px; }
+        .hint {
+            margin: 1.75rem auto 0;
+            padding: 0.85rem 1rem;
+            max-width: 22rem;
+            border: 1px solid #e2e7ed;
+            border-radius: 12px;
+            background: #f6f8fa;
+            font-size: 0.9rem;
+            color: #182235;
+        }
+        .hint span { display: block; }
+        .hint span + span { margin-top: 0.15rem; color: #4b5869; }
+        .hint[hidden] { display: none; }
+    </style>
+    <script defer src="/assets/store-clicks-v3.js"></script>
+</head>
+<body>
+<main>
+    <img class="icon" src="/AppIcon.png" alt="" width="88" height="88" decoding="async">
+    <h1>US Visa Photo</h1>
+    <p class="name-zh" lang="zh-Hans">美国签证照</p>
+    <p class="choose"><span>Choose your store</span><span lang="zh-Hans">选择你的应用商店</span></p>
+    <div class="badges">
+        <a id="app-store" href="https://apps.apple.com/app/apple-store/id6761959861?pt=128765534&amp;ct=web-us-get-us&amp;mt=8" aria-label="Download US Visa Photo on the App Store" data-acquisition-store="app-store" data-acquisition-app="us"><img class="apple-badge" src="/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+        <a id="google-play" href="https://play.google.com/store/apps/details?id=com.loop.usvisaphoto&amp;referrer=utm_source%3Dus_website%26utm_medium%3Dqr%26utm_campaign%3Dweb-us-get-us%26utm_content%3Dqr" aria-label="Get US Visa Photo on Google Play" data-acquisition-store="google-play" data-acquisition-app="us"><img class="play-badge" src="/assets/badges/google-play.png" alt="Get it on Google Play" width="156" height="60"></a>
+    </div>
+    <p class="hint" id="in-app-hint" hidden><span lang="zh-Hans">请点右上角 ··· 选择「在浏览器打开」</span><span>Tap ··· and choose Open in browser</span></p>
+</main>
+<script>
+(() => {
+    "use strict";
+    // Fixed destinations only: the query parameter selects a campaign, never a URL.
+    const campaigns = {
+        "home": { ct: "web-us-en-home-us", source: "us_website" },
+    };
+    const fallback = { ct: "web-us-get-us", source: "us_website" };
+    const p = new URLSearchParams(window.location.search).get("p");
+    const c = Object.prototype.hasOwnProperty.call(campaigns, p) ? campaigns[p] : fallback;
+
+    const appStore = "https://apps.apple.com/app/apple-store/id6761959861?pt=128765534&ct="
+        + encodeURIComponent(c.ct) + "&mt=8";
+    const play = "https://play.google.com/store/apps/details?id=com.loop.usvisaphoto&referrer="
+        + encodeURIComponent("utm_source=" + c.source + "&utm_medium=qr&utm_campaign=" + c.ct + "&utm_content=qr");
+
+    document.getElementById("app-store").href = appStore;
+    document.getElementById("google-play").href = play;
+
+    const ua = navigator.userAgent || "";
+    // WeChat, QQ and Weibo in-app browsers block store links: show the page with a hint instead.
+    if (/MicroMessenger|(^|\s)QQ\/|Weibo/i.test(ua)) {
+        document.getElementById("in-app-hint").hidden = false;
+        return;
+    }
+    const iOS = /iPhone|iPad|iPod/.test(ua)
+        || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (iOS) {
+        window.location.replace(appStore);
+    } else if (/Android/i.test(ua)) {
+        window.location.replace(play);
+    }
+})();
+</script>
+</body>
+</html>
