@@ -57,7 +57,7 @@
 </head>
 <body>
 <main>
-    <img class="icon" src="/AppIcon.png" alt="" width="88" height="88" decoding="async">
+    <img class="icon" src="/assets/icons/us.webp" alt="" width="88" height="88" decoding="async">
     <h1>US Visa Photo</h1>
     <p class="name-zh" lang="zh-Hans">美国签证照</p>
     <p class="choose"><span>Choose your store</span><span lang="zh-Hans">选择你的应用商店</span></p>
@@ -95,11 +95,15 @@
     }
     const iOS = /iPhone|iPad|iPod/.test(ua)
         || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    if (iOS) {
-        window.location.replace(appStore);
-    } else if (/Android/i.test(ua)) {
-        window.location.replace(play);
-    }
+    const storeId = iOS ? "app-store" : /Android/i.test(ua) ? "google-play" : null;
+    if (!storeId) return;
+
+    // An earlier store handoff can cancel the images in the tab Safari leaves behind.
+    const openStore = () => window.location.replace(document.getElementById(storeId).href);
+    window.addEventListener("load", openStore, { once: true });
+    document.querySelector(".badges").addEventListener("click", (event) => {
+        if (event.target.closest("a")) window.removeEventListener("load", openStore);
+    });
 })();
 </script>
 </body>

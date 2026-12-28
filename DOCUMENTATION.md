@@ -1,5 +1,11 @@
 # USVisaPhotoCom — 官网与 App Store 营销管线说明
 
+## 2026-12-28 Store chooser image loading in Safari
+
+On `/get/`, starting a store navigation during HTML parsing could leave Safari with three broken images even when each image URL returned HTTP 200. The page now uses the homepage's smaller US icon and waits for the window load event before opening the platform's store link. Selecting a badge first cancels automatic navigation. The existing home, YouTube and fallback campaigns and in-app browser behavior are preserved.
+
+To reproduce, delay image responses by 350 ms in WebKit with an iPhone user agent and have a local stand-in for the store return HTTP 204, leaving the chooser visible. All three images had zero natural width before the fix and positive widths afterward. Pre-release checks also covered iPad, Android, desktop, WeChat, QQ, Weibo, QA links, early manual selection and homepage badges at 393 and 1440 px.
+
 ## 2026-12-13 Desktop QR in the final download section
 
 On screens 1024 px and wider, the final download section of all seven homepages shows a QR code to the right of the store badges, captioned "Scan with your phone" (translated per language in `localization/<code>.json`). Narrower screens keep the previous section unchanged. `assets/qr-home.png` encodes `https://us.visaphoto1tap.com/get/?p=home`. The new `noindex` page `/get/` (not in the sitemap) sends iPhone/iPad visitors to the App Store with `ct=web-us-en-home-us` and Android visitors to Google Play with referrer `utm_source=us_website&utm_medium=qr&utm_campaign=web-us-en-home-us&utm_content=qr`; WeChat/QQ/Weibo and desktop visitors see both badges. The `p` value only selects a fixed campaign; unknown values use `web-us-get-us`. Markup is in `index.html`; rebuild with `scripts/build_locales.py` and check with `scripts/check_growth.py`.
